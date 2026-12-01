@@ -274,11 +274,11 @@
                     <div class="flex flex-wrap justify-between items-center border-b border-white/10 pb-3 gap-2">
                         <div class="flex items-center gap-2">
                             <strong class="text-base text-white font-bold">${window.Utils.escapeHTML(item.martyrName || proposed.name || 'اسم غير محدد')}</strong>
-                            <span class="text-[10px] text-gray-400">(معرف الطلب: ${item.id})</span>
+                            <span class="text-[10px] text-gray-400">(معرف الطلب: ${window.Utils.escapeHTML(item.id)})</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${statusBadgeClass}">${status}</span>
-                            <span class="text-[11px] text-gray-400">${item.created_at ? new Date(item.created_at).toLocaleDateString('ar-EG') : ''}</span>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${statusBadgeClass}">${window.Utils.escapeHTML(status)}</span>
+                            <span class="text-[11px] text-gray-400">${item.created_at ? window.Utils.escapeHTML(new Date(item.created_at).toLocaleDateString('ar-EG')) : ''}</span>
                         </div>
                     </div>
 

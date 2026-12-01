@@ -75,14 +75,7 @@ class BackendAPIService {
       console.warn('[BackendAPI] Connection error to remote authentication endpoint.');
     }
 
-    // Default admin fallback for review panel
-    if (username === 'admin' && password === 'admin123') {
-      const token = 'local_admin_token_' + Date.now();
-      sessionStorage.setItem(this.sessionTokenKey, token);
-      sessionStorage.setItem('rg_user_role', 'Administrator');
-      return { success: true, role: 'Administrator', token };
-    }
-
+    // Removed hardcoded local admin fallback for security reasons
     return { success: false, message: 'بيانات الدخول غير صحيحة.' };
   }
 
@@ -107,10 +100,12 @@ class BackendAPIService {
   async lightCandle(martyrId) {
     if (!martyrId) return { success: false, candles: 0 };
 
-    // Anti-spam rate limiting check in memory/session
+    // Anti-spam rate limiting check in memory/session and local storage
     const lastLitKey = `rg_candle_last_${martyrId}`;
     const now = Date.now();
-    const lastLit = parseInt(sessionStorage.getItem(lastLitKey) || '0', 10);
+    const lastLitSession = parseInt(sessionStorage.getItem(lastLitKey) || '0', 10);
+    const lastLitLocal = parseInt(localStorage.getItem(lastLitKey) || '0', 10);
+    const lastLit = Math.max(lastLitSession, lastLitLocal);
     const cooldownMs = 5000; // 5 seconds rate limit per martyr
 
     if (now - lastLit < cooldownMs) {
@@ -124,6 +119,7 @@ class BackendAPIService {
     }
 
     sessionStorage.setItem(lastLitKey, String(now));
+    localStorage.setItem(lastLitKey, String(now));
 
     // 1. Supabase RPC Call if configured
     if (this.supabaseUrl && this.supabaseKey) {

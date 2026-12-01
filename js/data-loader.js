@@ -61,7 +61,7 @@ class DataLoaderEngine {
           }
         }
       } catch (e) {
-        console.warn('[DataLoader] Supabase fetch error, falling back to static JSON:', e);
+        console.warn('[DataLoader] Supabase fetch error, falling back to static JSON:', e.message);
       }
     }
     return null;

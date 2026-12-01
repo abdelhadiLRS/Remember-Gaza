@@ -707,15 +707,29 @@ async function handleFormSubmission(event) {
     notes: $('#notes_input').val().trim()
   };
 
-  if (window.BackendAPI) {
-    const res = await window.BackendAPI.submitContribution(payload);
+  const submitBtn = $('#edit-martyr-form button[type="submit"]');
+  const originalBtnContent = submitBtn.html();
+  submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin ml-1"></i> جاري الإرسال...');
 
-    if (res.success) {
-      alert('تم حفظ البيانات وإرسالها للمراجعة والاعتماد بنجاح! شكراً لمساهمتك الوطنية العظيمة.');
-      window.location.href = payload.martyrId ? `martyr.html?id=${payload.martyrId}` : 'gaza.html';
-    } else {
-      alert(res.message || 'تعذر حفظ المساهمة حالياً.');
+  if (window.BackendAPI) {
+    try {
+      const res = await window.BackendAPI.submitContribution(payload);
+
+      if (res.success) {
+        // Notification instead of alert could be better, but sticking to existing pattern for now
+        alert('تم حفظ البيانات وإرسالها للمراجعة والاعتماد بنجاح! شكراً لمساهمتك الوطنية العظيمة.');
+        window.location.href = payload.martyrId ? `martyr.html?id=${payload.martyrId}` : 'gaza.html';
+      } else {
+        alert(res.message || 'تعذر حفظ المساهمة حالياً.');
+      }
+    } catch (e) {
+      alert('حدث خطأ غير متوقع أثناء الإرسال.');
+    } finally {
+      submitBtn.prop('disabled', false).html(originalBtnContent);
     }
+  } else {
+    alert('تعذر الاتصال بقاعدة البيانات. يرجى المحاولة لاحقاً.');
+    submitBtn.prop('disabled', false).html(originalBtnContent);
   }
 }
 

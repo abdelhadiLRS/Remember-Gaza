@@ -29,7 +29,7 @@ class TributesEngine {
   }
 
   async lightCandle(martyrId) {
-    if (!martyrId) return 0;
+    if (!martyrId) return { candles: 0, success: false };
 
     if (window.BackendAPI) {
       const res = await window.BackendAPI.lightCandle(martyrId);
@@ -39,7 +39,7 @@ class TributesEngine {
         }
         this.data[martyrId].candles = res.candles;
         this.saveStorage();
-        return res.candles;
+        return res; // Return full response to handle rateLimited state in UI
       }
     }
 
@@ -49,7 +49,7 @@ class TributesEngine {
     }
     this.data[martyrId].candles = (this.data[martyrId].candles || 0) + 1;
     this.saveStorage();
-    return this.data[martyrId].candles;
+    return { candles: this.data[martyrId].candles, success: true };
   }
 
   async addComment(martyrId, author, text, location = '') {

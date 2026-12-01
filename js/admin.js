@@ -91,16 +91,16 @@ async function renderAdminOverlay() {
       ${list.map(item => `
         <div class="bg-black/60 border border-white/10 p-3 rounded-xl space-y-2 text-xs">
           <div class="flex justify-between items-center">
-            <strong class="text-white">${window.Utils ? window.Utils.escapeHTML(item.martyrName || 'اسم غير محدد') : item.martyrName}</strong>
+            <strong class="text-white">${window.Utils ? window.Utils.escapeHTML(item.martyrName || 'اسم غير محدد') : (item.martyrName || 'اسم غير محدد')}</strong>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
               item.status === 'APPROVED' ? 'bg-green-950 text-green-400 border border-green-600/30' :
               item.status === 'REJECTED' ? 'bg-red-950 text-red-400 border border-red-600/30' :
               'bg-amber-950 text-amber-400 border border-amber-600/30'
-            }">${item.status || 'PENDING'}</span>
+            }">${window.Utils ? window.Utils.escapeHTML(item.status || 'PENDING') : (item.status || 'PENDING')}</span>
           </div>
-          <p class="text-gray-300 text-[11px]"><strong>المدينة:</strong> ${window.Utils ? window.Utils.escapeHTML(item.city || '-') : item.city}</p>
-          <p class="text-gray-300 text-[11px]"><strong>المقدم:</strong> ${window.Utils ? window.Utils.escapeHTML(item.submitterName || '-') : item.submitterName}</p>
-          <p class="text-gray-400 text-[11px] bg-black/40 p-2 rounded-lg border border-white/5">${window.Utils ? window.Utils.escapeHTML(item.notes || '') : item.notes}</p>
+          <p class="text-gray-300 text-[11px]"><strong>المدينة:</strong> ${window.Utils ? window.Utils.escapeHTML(item.city || '-') : (item.city || '-')}</p>
+          <p class="text-gray-300 text-[11px]"><strong>المقدم:</strong> ${window.Utils ? window.Utils.escapeHTML(item.submitterName || '-') : (item.submitterName || '-')}</p>
+          <p class="text-gray-400 text-[11px] bg-black/40 p-2 rounded-lg border border-white/5">${window.Utils ? window.Utils.escapeHTML(item.notes || '') : (item.notes || '')}</p>
           ${item.photoUrl ? `<p class="text-[10px] text-blue-400 underline truncate"><a href="${window.Utils ? window.Utils.sanitizeUrl(item.photoUrl) : item.photoUrl}" target="_blank">رابط المرفق / الصورة</a></p>` : ''}
           <div class="flex gap-2 pt-2 border-t border-white/5">
             <button onclick="handleSubmissionStatusChange('${item.id}', 'APPROVED')" class="flex-1 bg-green-600/20 border border-green-500/40 text-green-400 py-1 rounded-lg text-[10px] hover:bg-green-600 hover:text-white font-bold transition-all">اعتماد </button>
