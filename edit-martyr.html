@@ -14,8 +14,7 @@
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <link rel="stylesheet" href="css/bootstrap.min.css">
 <link rel="stylesheet" href="css/tailwind-compat.css">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{primary:'#dc2626',blood:'#0a0a0a',glass:'rgba(10, 10, 10, 0.9)'}}}}</script>
+<link rel="stylesheet" href="css/tailwind.css">
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:ital@1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
@@ -47,7 +46,7 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 <header id="header" class="glass-panel interactive sticky top-0 z-50">
   <div class="header-row-1 flex items-center justify-between w-full">
     <div class="header-logo-group flex items-center gap-3">
-      <button id="mobile-menu-btn" class="action-circle-btn mobile-menu-btn" aria-label="القائمة الجانبية" title="القائمة الجانبية" onclick="toggleMobileDrawer()">
+      <button id="mobile-menu-btn" class="action-circle-btn mobile-menu-btn" data-i18n-title="open_menu" aria-label="القائمة الجانبية" data-i18n-title="open_menu" title="القائمة الجانبية" onclick="toggleMobileDrawer()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -57,8 +56,8 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 
       <a href="index.html" class="flex items-center gap-2 text-decoration-none">
         <h1 class="logo-title text-xl font-black m-0">
-          <span class="text-red-500">أرواح</span>
-          <span class="text-white">فلسطين</span>
+          <span class="text-red-500" id="title-main">أرواح</span>
+          <span class="text-white" id="logo-text">فلسطين</span>
         </h1>
       </a>
     </div>
@@ -78,13 +77,13 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 
     <div class="header-actions-group flex items-center gap-3">
       <!-- Theme Toggle Button -->
-      <button aria-label="تبديل الوضع ليلي/نهاري" id="theme-toggle-btn" class="action-circle-btn w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-red-600 transition" onclick="toggleTheme()" title="تبديل الوضع ليلي/نهاري">
+      <button data-i18n-title="theme_toggle" aria-label="تبديل الوضع ليلي/نهاري" id="theme-toggle-btn" class="action-circle-btn w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-red-600 transition" onclick="toggleTheme()" data-i18n-title="theme_toggle" title="تبديل الوضع ليلي/نهاري">
         <i class="fas font-solid fa-moon text-xs"></i>
       </button>
 
       <!-- Language Dropdown Trigger -->
       <div class="relative inline-block" id="language-dropdown-container">
-        <button aria-label="Language" onclick="toggleLanguageDropdown(event)" class="action-circle-btn w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-red-600 transition" title="Language">
+        <button data-i18n-title="select_language" aria-label="Language" onclick="toggleLanguageDropdown(event)" class="action-circle-btn w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-red-600 transition" title="Language">
           <i class="fas fa-globe text-xs"></i>
         </button>
       </div>
@@ -97,13 +96,13 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 
   <!-- Title & Breadcrumb -->
   <div class="mb-4">
-    <h1 class="text-2xl font-black text-white m-0 mb-1">تعديل أو إضافة بيانات شهيد (نموذج موحد)</h1>
+    <h1 class="text-2xl font-black text-white m-0 mb-1"><span data-i18n="em_title">تعديل أو إضافة بيانات شهيد (نموذج موحد)</span></h1>
     <nav class="dp-breadcrumb">
-      <a href="gaza.html"><i class="fas fa-home ml-1"></i> الرئيسية</a>
+      <a href="gaza.html"><i class="fas fa-home ml-1"></i> <span data-i18n="nav_home">الرئيسية</span></a>
       <span class="sep">/</span>
-      <span>المساهمة في التوثيق</span>
+      <span data-i18n="em_contribute_tab">المساهمة في التوثيق</span>
       <span class="sep">/</span>
-      <span class="active">نموذج اقتراح التعديل الموحد</span>
+      <span class="active" data-i18n="em_form_label">نموذج اقتراح التعديل الموحد</span>
     </nav>
   </div>
 
@@ -120,32 +119,32 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
     <!-- CATEGORY & OPERATION TYPE CARD -->
     <div class="dp-card">
       <div class="dp-card-title">
-        <i class="fas fa-layer-group"></i> التصنيف ونوع العملية
+        <i class="fas fa-layer-group"></i> <span data-i18n="em_category_section">التصنيف ونوع العملية</span>
       </div>
 
       <div class="dp-grid-2 mb-4">
         <div class="dp-form-group">
-          <label class="dp-label">فئة الشهيد <span class="req">*</span></label>
+          <label class="dp-label"><span data-i18n="em_category">فئة الشهيد</span> <span class="req">*</span></label>
           <select id="martyr_category" class="dp-select" onchange="handleCategoryChange(this.value)">
-            <option value="Gazans">شهداء غزة (Gazans)</option>
-            <option value="Journalists">شهداء الصحافة والإعلام (Journalists)</option>
-            <option value="Medical">الطواقم الطبية والمسعفون (Medical)</option>
-            <option value="Children">الأطفال (Children)</option>
-            <option value="WestBank">شهداء الضفة الغربية (West Bank)</option>
-            <option value="Martyrs48">شهداء فلسطين 48 (1948 Martyrs)</option>
+            <option value="Gazans" data-i18n="cat_gazans">شهداء غزة (Gazans)</option>
+            <option value="Journalists" data-i18n="cat_journalists">شهداء الصحافة والإعلام (Journalists)</option>
+            <option value="Medical" data-i18n="cat_medical">الطواقم الطبية والمسعفون (Medical)</option>
+            <option value="Children" data-i18n="cat_children">الأطفال (Children)</option>
+            <option value="WestBank" data-i18n="cat_westbank">شهداء الضفة الغربية (West Bank)</option>
+            <option value="Martyrs48" data-i18n="cat_1948">شهداء فلسطين 48 (1948 Martyrs)</option>
           </select>
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">نوع العملية</label>
+          <label class="dp-label" data-i18n="em_operation_type">نوع العملية</label>
           <div class="flex items-center gap-6 pt-2">
             <label class="inline-flex items-center gap-2 cursor-pointer">
               <input type="radio" name="operation_type" value="new" checked onchange="handleOperationTypeChange('new')" class="w-4 h-4 accent-red-600">
-              <span class="font-bold text-sm text-white">إضافة جديد</span>
+              <span class="font-bold text-sm text-white"><span data-i18n="em_new_addition">إضافة جديد</span></span>
             </label>
             <label class="inline-flex items-center gap-2 cursor-pointer">
               <input type="radio" name="operation_type" value="correct" onchange="handleOperationTypeChange('correct')" class="w-4 h-4 accent-red-600">
-              <span class="font-bold text-sm text-white">تصحيح سجل موجود</span>
+              <span class="font-bold text-sm text-white"><span data-i18n="em_correct_record">تصحيح سجل موجود</span></span>
             </label>
           </div>
         </div>
@@ -153,9 +152,9 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 
       <!-- Search Field for existing martyr selection -->
       <div id="search-existing-martyr-wrap" class="mt-4 pt-4 border-t border-white/10" style="display: none;">
-        <label class="dp-label">ابحث عن الشهيد لتحميل بياناته الحالية:</label>
+        <label class="dp-label" data-i18n="em_search_label">ابحث عن الشهيد لتحميل بياناته الحالية:</label>
         <div class="relative">
-          <input type="text" id="search-martyr-input" placeholder="اكتب اسم الشهيد أو المعرّف..." class="dp-input" oninput="searchAndPopulateMartyr(this.value)">
+          <input type="text" id="search-martyr-input" data-i18n-placeholder="em_search_ph" placeholder="اكتب اسم الشهيد أو المعرّف..." class="dp-input" oninput="searchAndPopulateMartyr(this.value)">
           <div id="search-results-list" class="absolute left-0 right-0 top-full mt-1 bg-[#17171b] border border-white/20 rounded-xl overflow-hidden z-20 hidden max-h-60 overflow-y-auto"></div>
         </div>
       </div>
@@ -164,50 +163,50 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
     <!-- CATEGORY SPECIFIC DYNAMIC FIELDS CARD -->
     <div id="category-specific-card" class="dp-card" style="display: none;">
       <div class="dp-card-title text-amber-400">
-        <i class="fas fa-briefcase"></i> <span id="category-card-title">بيانات خاصة بالفئة</span>
+        <i class="fas fa-briefcase"></i> <span id="category-card-title" data-i18n="em_category_data">بيانات خاصة بالفئة</span>
       </div>
 
       <!-- JOURNALIST FIELDS -->
       <div id="journalist-fields" class="dp-grid-3 category-fields-group" style="display: none;">
         <div class="dp-form-group">
-          <label class="dp-label">المؤسسة الإعلامية / القناة</label>
-          <input type="text" id="media_outlet" placeholder="مثلاً: قناة الجزيرة، شبكة قدس..." class="dp-input">
+          <label class="dp-label" data-i18n="em_media_org">المؤسسة الإعلامية / القناة</label>
+          <input type="text" id="media_outlet" data-i18n-placeholder="ph_media_outlet" placeholder="مثلاً: قناة الجزيرة، شبكة قدس..." class="dp-input">
         </div>
         <div class="dp-form-group">
-          <label class="dp-label">المهنة الصحفية</label>
-          <input type="text" id="press_role" placeholder="مثلاً: مراسل، مصور، رئيس تحرير..." class="dp-input">
+          <label class="dp-label" data-i18n="em_press_role">المهنة الصحفية</label>
+          <input type="text" id="press_role" data-i18n-placeholder="ph_press_role" placeholder="مثلاً: مراسل، مصور، رئيس تحرير..." class="dp-input">
         </div>
         <div class="dp-form-group">
-          <label class="dp-label">رقم بطاقة الصحفي / المعرف الصحفي</label>
-          <input type="text" id="press_id" placeholder="رقم البطاقة الصحفية" class="dp-input font-mono">
+          <label class="dp-label" data-i18n="em_press_card">رقم بطاقة الصحفي / المعرف الصحفي</label>
+          <input type="text" id="press_id" data-i18n-placeholder="ph_press_id" placeholder="رقم البطاقة الصحفية" class="dp-input font-mono">
         </div>
       </div>
 
       <!-- MEDICAL FIELDS -->
       <div id="medical-fields" class="dp-grid-3 category-fields-group" style="display: none;">
         <div class="dp-form-group">
-          <label class="dp-label">التخصص الطبي</label>
-          <input type="text" id="medical_specialty" placeholder="مثلاً: جراحة عظام، إسعاف وطوارئ، تمريض..." class="dp-input">
+          <label class="dp-label" data-i18n="em_medical_section">التخصص الطبي</label>
+          <input type="text" id="medical_specialty" data-i18n-placeholder="ph_med_spec" placeholder="مثلاً: جراحة عظام، إسعاف وطوارئ، تمريض..." class="dp-input">
         </div>
         <div class="dp-form-group">
-          <label class="dp-label">المستشفى / المؤسسة الطبية</label>
-          <input type="text" id="medical_institution" placeholder="مثلاً: مجمع الشفاء الطبي، الهلال الأحمر..." class="dp-input">
+          <label class="dp-label" data-i18n="em_medical_facility">المستشفى / المؤسسة الطبية</label>
+          <input type="text" id="medical_institution" data-i18n-placeholder="ph_med_inst" placeholder="مثلاً: مجمع الشفاء الطبي، الهلال الأحمر..." class="dp-input">
         </div>
         <div class="dp-form-group">
-          <label class="dp-label">الرقم المهني / المزاولة</label>
-          <input type="text" id="medical_license_id" placeholder="رقم المزاولة إن وجد" class="dp-input font-mono">
+          <label class="dp-label" data-i18n="em_occupation_id">الرقم المهني / المزاولة</label>
+          <input type="text" id="medical_license_id" data-i18n-placeholder="ph_license" placeholder="رقم المزاولة إن وجد" class="dp-input font-mono">
         </div>
       </div>
 
       <!-- CHILD FIELDS -->
       <div id="child-fields" class="dp-grid-2 category-fields-group" style="display: none;">
         <div class="dp-form-group">
-          <label class="dp-label">اسم ولي الأمر / الوالد</label>
-          <input type="text" id="guardian_name" placeholder="الاسم الكامل لولي الأمر" class="dp-input">
+          <label class="dp-label" data-i18n="em_guardian_name">اسم ولي الأمر / الوالد</label>
+          <input type="text" id="guardian_name" data-i18n-placeholder="ph_guardian" placeholder="الاسم الكامل لولي الأمر" class="dp-input">
         </div>
         <div class="dp-form-group">
-          <label class="dp-label">المرحلة الدراسية / الصف</label>
-          <input type="text" id="school_grade" placeholder="مثلاً: الصف الخامس الابتدائي..." class="dp-input">
+          <label class="dp-label" data-i18n="em_school_grade">المرحلة الدراسية / الصف</label>
+          <input type="text" id="school_grade" data-i18n-placeholder="ph_grade" placeholder="مثلاً: الصف الخامس الابتدائي..." class="dp-input">
         </div>
       </div>
     </div>
@@ -215,41 +214,41 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
     <!-- PERSONAL DATA CARD -->
     <div class="dp-card">
       <div class="dp-card-title">
-        <i class="fas fa-user"></i> البيانات الشخصية الرئيسية
+        <i class="fas fa-user"></i> <span data-i18n="em_section_personal">البيانات الشخصية الرئيسية</span>
       </div>
 
       <div class="dp-grid-3">
         <div class="dp-form-group">
-          <label class="dp-label">الاسم الأول <span class="req">*</span></label>
-          <input type="text" id="first_name" required placeholder="أدخل الاسم الأول" class="dp-input">
+          <label class="dp-label"><span data-i18n="em_first_name">الاسم الأول</span> <span class="req">*</span></label>
+          <input type="text" id="first_name" required data-i18n-placeholder="ph_first_name" placeholder="أدخل الاسم الأول" class="dp-input">
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">اسم الأب <span class="req">*</span></label>
-          <input type="text" id="father_name" required placeholder="أدخل اسم الأب" class="dp-input">
+          <label class="dp-label"><span data-i18n="em_father_name">اسم الأب</span> <span class="req">*</span></label>
+          <input type="text" id="father_name" required data-i18n-placeholder="ph_father" placeholder="أدخل اسم الأب" class="dp-input">
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">اسم الجد</label>
-          <input type="text" id="grandfather_name" placeholder="أدخل اسم الجد" class="dp-input">
+          <label class="dp-label" data-i18n="em_grand_name">اسم الجد</label>
+          <input type="text" id="grandfather_name" data-i18n-placeholder="ph_grand" placeholder="أدخل اسم الجد" class="dp-input">
         </div>
       </div>
 
       <div class="dp-grid-3">
         <div class="dp-form-group">
-          <label class="dp-label">العائلة <span class="req">*</span></label>
-          <input type="text" id="family_name" required placeholder="أدخل اسم العائلة" class="dp-input">
+          <label class="dp-label"><span data-i18n="em_family_name">العائلة</span> <span class="req">*</span></label>
+          <input type="text" id="family_name" required data-i18n-placeholder="ph_family" placeholder="أدخل اسم العائلة" class="dp-input">
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">رقم الهوية</label>
-          <input type="text" id="id_number" placeholder="رقم الهوية (9 أرقام)" class="dp-input font-mono">
+          <label class="dp-label" data-i18n="em_id_number">رقم الهوية</label>
+          <input type="text" id="id_number" data-i18n-placeholder="ph_id" placeholder="رقم الهوية (9 أرقام)" class="dp-input font-mono">
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">العمر / تاريخ الميلاد</label>
+          <label class="dp-label" data-i18n="em_age">العمر / تاريخ الميلاد</label>
           <div class="flex gap-2">
-            <input type="number" id="age_input" placeholder="العمر" class="dp-input w-24">
+            <input type="number" id="age_input" data-i18n-placeholder="ph_age" placeholder="العمر" class="dp-input w-24">
             <input type="date" id="dob" class="dp-input flex-1">
           </div>
         </div>
@@ -257,46 +256,46 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 
       <div class="dp-grid-3">
         <div class="dp-form-group">
-          <label class="dp-label">المحافظة / المدينة</label>
+          <label class="dp-label" data-i18n="em_city_area">المحافظة / المدينة</label>
           <select id="province" class="dp-select">
-            <option value="">اختر المحافظة...</option>
-            <option value="شمال غزة">شمال غزة</option>
-            <option value="غزة">غزة</option>
-            <option value="دير البلح (الوسطى)">دير البلح (الوسطى)</option>
-            <option value="خانيونس">خانيونس</option>
-            <option value="رفح">رفح</option>
-            <option value="القدس">القدس</option>
-            <option value="جنين">جنين</option>
-            <option value="طولكرم">طولكرم</option>
-            <option value="نابلس">نابلس</option>
-            <option value="رام الله والبيرة">رام الله والبيرة</option>
-            <option value="الخليل">الخليل</option>
-            <option value="أخرى">أخرى</option>
+            <option value="" data-i18n="ph_gov">اختر المحافظة...</option>
+            <option value="شمال غزة" data-i18n="gov_north_gaza">شمال غزة</option>
+            <option value="غزة" data-i18n="gov_gaza">غزة</option>
+            <option value="دير البلح (الوسطى)" data-i18n="gov_deir_al_balah">دير البلح (الوسطى)</option>
+            <option value="خانيونس" data-i18n="gov_khan_younis">خانيونس</option>
+            <option value="رفح" data-i18n="gov_rafah">رفح</option>
+            <option value="القدس" data-i18n="gov_jerusalem">القدس</option>
+            <option value="جنين" data-i18n="gov_jenin">جنين</option>
+            <option value="طولكرم" data-i18n="gov_tulkarem">طولكرم</option>
+            <option value="نابلس" data-i18n="gov_nablus">نابلس</option>
+            <option value="رام الله والبيرة" data-i18n="gov_ramallah">رام الله والبيرة</option>
+            <option value="الخليل" data-i18n="gov_hebron">الخليل</option>
+            <option value="أخرى" data-i18n="em_other">أخرى</option>
           </select>
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">الجنس</label>
+          <label class="dp-label" data-i18n="em_gender">الجنس</label>
           <select id="gender" class="dp-select">
-            <option value="ذكر">ذكر</option>
-            <option value="أنثى">أنثى</option>
+            <option value="ذكر" data-i18n="em_male">ذكر</option>
+            <option value="أنثى" data-i18n="em_female">أنثى</option>
           </select>
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">الحالة الاجتماعية</label>
+          <label class="dp-label" data-i18n="em_marital">الحالة الاجتماعية</label>
           <select id="marital_status" class="dp-select">
-            <option value="">اختر الحالة الاجتماعية...</option>
-            <option value="أعزب/عزباء">أعزب / عزباء</option>
-            <option value="متزوج/متزوجة">متزوج / متزوجة</option>
-            <option value="أرمل/أرملة">أرمل / أرملة</option>
+            <option value="" data-i18n="ph_marital">اختر الحالة الاجتماعية...</option>
+            <option value="أعزب/عزباء" data-i18n="em_single">أعزب / عزباء</option>
+            <option value="متزوج/متزوجة" data-i18n="em_married">متزوج / متزوجة</option>
+            <option value="أرمل/أرملة" data-i18n="em_widowed">أرمل / أرملة</option>
           </select>
         </div>
       </div>
 
       <div class="dp-form-group">
-        <label class="dp-label">المهنة / العمل العامة</label>
-        <input type="text" id="profession" placeholder="مثلاً: طالب، مهندس، معلم..." class="dp-input">
+        <label class="dp-label" data-i18n="em_occupation">المهنة / العمل العامة</label>
+        <input type="text" id="profession" data-i18n-placeholder="ph_profession" placeholder="مثلاً: طالب، مهندس، معلم..." class="dp-input">
       </div>
     </div>
 
@@ -308,40 +307,40 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 
       <div class="dp-grid-3">
         <div class="dp-form-group">
-          <label class="dp-label">تاريخ الاستشهاد</label>
+          <label class="dp-label" data-i18n="em_death_date">تاريخ الاستشهاد</label>
           <input type="date" id="date_of_death" class="dp-input">
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">المحافظة</label>
-          <input type="text" id="death_province" placeholder="مثلاً: غزة، جنين" class="dp-input">
+          <label class="dp-label" data-i18n="em_governorate">المحافظة</label>
+          <input type="text" id="death_province" data-i18n-placeholder="ph_death_gov" placeholder="مثلاً: غزة، جنين" class="dp-input">
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">مكان الاستشهاد التفصيلي</label>
-          <input type="text" id="death_location" placeholder="مثلاً: حي الشجاعية، مخيم جباليا..." class="dp-input">
+          <label class="dp-label" data-i18n="em_death_place">مكان الاستشهاد التفصيلي</label>
+          <input type="text" id="death_location" data-i18n-placeholder="ph_death_place" placeholder="مثلاً: حي الشجاعية، مخيم جباليا..." class="dp-input">
         </div>
       </div>
 
       <div class="dp-grid-2">
         <div class="dp-form-group">
-          <label class="dp-label">حالة الوفاة / ظروف الاستشهاد</label>
+          <label class="dp-label" data-i18n="em_death_status">حالة الوفاة / ظروف الاستشهاد</label>
           <select id="death_status" class="dp-select">
-            <option value="استهداف مباشر">استهداف مباشر</option>
-            <option value="قصف مدفعي/جوي">قصف مدفعي / جوي</option>
-            <option value="إطلاق نار مباشر">إطلاق نار مباشر</option>
-            <option value="تحت الأنقاض">تحت الأنقاض</option>
-            <option value="متأثراً بجراحه">متأثراً بجراحه</option>
+            <option value="استهداف مباشر" data-i18n="op_direct">استهداف مباشر</option>
+            <option value="قصف مدفعي/جوي" data-i18n="op_shelling">قصف مدفعي / جوي</option>
+            <option value="إطلاق نار مباشر" data-i18n="op_live_fire">إطلاق نار مباشر</option>
+            <option value="تحت الأنقاض" data-i18n="bur_under_ankles">تحت الأنقاض</option>
+            <option value="متأثراً بجراحه" data-i18n="bur_died_of_wounds">متأثراً بجراحه</option>
           </select>
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">حالة الدفن</label>
+          <label class="dp-label" data-i18n="em_burial_status">حالة الدفن</label>
           <select id="burial_status" class="dp-select">
-            <option value="تم الدفن">تم الدفن</option>
-            <option value="مقبرة جماعية">مقبرة جماعية</option>
-            <option value="محتجز لدى الاحتلال">محتجز لدى الاحتلال</option>
-            <option value="تحت الركام">ما زال تحت الركام</option>
+            <option value="تم الدفن" data-i18n="bur_buried">تم الدفن</option>
+            <option value="مقبرة جماعية" data-i18n="bur_mass_grave">مقبرة جماعية</option>
+            <option value="محتجز لدى الاحتلال" data-i18n="bur_detained">محتجز لدى الاحتلال</option>
+            <option value="تحت الركام" data-i18n="bur_under_rubble">ما زال تحت الركام</option>
           </select>
         </div>
       </div>
@@ -355,18 +354,18 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 
       <div class="dp-grid-3">
         <div class="dp-form-group">
-          <label class="dp-label">اسم مقدم الطلب</label>
-          <input type="text" id="submitter_name" placeholder="أدخل اسمك الكامل" class="dp-input">
+          <label class="dp-label" data-i18n="em_submitter_name">اسم مقدم الطلب</label>
+          <input type="text" id="submitter_name" data-i18n-placeholder="ph_submitter_name" placeholder="أدخل اسمك الكامل" class="dp-input">
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">رقم الجوال / البريد الإلكتروني</label>
-          <input type="text" id="submitter_phone" placeholder="059xxxxxxx أو email@example.com" class="dp-input font-mono">
+          <label class="dp-label" data-i18n="em_contact">رقم الجوال / البريد الإلكتروني</label>
+          <input type="text" id="submitter_phone" data-i18n-placeholder="ph_contact" placeholder="059xxxxxxx أو email@example.com" class="dp-input font-mono">
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">صلة القرابة / الصفة</label>
-          <input type="text" id="submitter_relation" placeholder="مثلاً: ابن، زميل عمل، شاهد عيان..." class="dp-input">
+          <label class="dp-label" data-i18n="em_relation">صلة القرابة / الصفة</label>
+          <input type="text" id="submitter_relation" data-i18n-placeholder="ph_relation" placeholder="مثلاً: ابن، زميل عمل، شاهد عيان..." class="dp-input">
         </div>
       </div>
     </div>
@@ -374,35 +373,35 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
     <!-- BIOGRAPHY CARD WITH LIVE PREVIEW -->
     <div class="dp-card">
       <div class="dp-card-title justify-between">
-        <span><i class="fas fa-feather-alt"></i> السيرة الذاتية والتفاصيل</span>
+        <span><i class="fas fa-feather-alt"></i> <span data-i18n="em_bio_section">السيرة الذاتية والتفاصيل</span></span>
         <button type="button" onclick="appendProposedToBiography()" class="dp-btn dp-btn-outline text-xs py-1.5 px-3">
           <i class="fas fa-plus-circle text-green-400"></i> إضافة للسيرة الحالية
         </button>
       </div>
 
       <div class="dp-form-group">
-        <label class="dp-label">اكتب السيرة الذاتية التفصيلية:</label>
-        <textarea id="biography_text" rows="5" placeholder="اكتب سيرة ذاتية، كواليسه، إنجازاته، أو أي معلومات موثوقة عنه..." class="dp-textarea" oninput="updateLiveBiographyPreview()"></textarea>
+        <label class="dp-label" data-i18n="em_bio_label">اكتب السيرة الذاتية التفصيلية:</label>
+        <textarea id="biography_text" rows="5" data-i18n-placeholder="ph_bio" placeholder="اكتب سيرة ذاتية، كواليسه، إنجازاته، أو أي معلومات موثوقة عنه..." class="dp-textarea" oninput="updateLiveBiographyPreview()"></textarea>
       </div>
 
       <!-- Live Biography Addition Preview Box -->
       <div id="biography-preview-wrapper" class="space-y-4 pt-4 border-t border-white/10" style="display: none;">
         <div>
-          <label class="dp-label text-amber-400">السيرة الحالية:</label>
-          <div id="current-biography-box" class="dp-preview-box opacity-75">
+          <label class="dp-label text-amber-400" data-i18n="em_current_bio">السيرة الحالية:</label>
+          <div id="current-biography-box" class="dp-preview-box opacity-75" data-i18n="em_no_current_bio">
             لا توجد سيرة حالية مسجلة.
           </div>
         </div>
 
         <div>
-          <label class="dp-label text-green-400">الإضافة المقترحة:</label>
+          <label class="dp-label text-green-400" data-i18n="em_proposed_addition">الإضافة المقترحة:</label>
           <div id="proposed-biography-box" class="dp-preview-box">
             -- لم يتم كتابة إضافة بعد --
           </div>
         </div>
 
         <div>
-          <label class="dp-label text-red-400">معاينة النتيجة النهائية:</label>
+          <label class="dp-label text-red-400" data-i18n="em_preview_final_label">معاينة النتيجة النهائية:</label>
           <div id="combined-biography-box" class="dp-preview-box border-red-500 font-bold">
             -- المعاينة النهائية --
           </div>
@@ -413,43 +412,43 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
     <!-- SOURCES AND ATTACHMENTS CARD -->
     <div class="dp-card">
       <div class="dp-card-title">
-        <i class="fas fa-paperclip"></i> مصادر ومرفقات
+        <i class="fas fa-paperclip"></i> <span data-i18n="em_sources_section">مصادر ومرفقات</span>
       </div>
 
       <div class="dp-grid-2">
         <div class="dp-form-group">
-          <label class="dp-label">مصدر المعلومات / التوثيق</label>
-          <input type="text" id="source_name" placeholder="مثلاً: شهادة عائلية، نقابة الصحفيين..." class="dp-input">
+          <label class="dp-label" data-i18n="em_source_label">مصدر المعلومات / التوثيق</label>
+          <input type="text" id="source_name" data-i18n-placeholder="ph_source" placeholder="مثلاً: شهادة عائلية، نقابة الصحفيين..." class="dp-input">
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">رابط المصدر</label>
+          <label class="dp-label" data-i18n="em_source_url">رابط المصدر</label>
           <input type="url" id="source_url" placeholder="https://example.com/source" class="dp-input font-mono">
         </div>
       </div>
 
       <div class="dp-grid-2">
         <div class="dp-form-group">
-          <label class="dp-label">رابط صورة الشهيد</label>
+          <label class="dp-label" data-i18n="em_photo_url">رابط صورة الشهيد</label>
           <input type="url" id="photo_url_input" placeholder="https://example.com/photo.jpg" class="dp-input font-mono">
         </div>
 
         <div class="dp-form-group">
-          <label class="dp-label">رابط وثيقة إثبات</label>
+          <label class="dp-label" data-i18n="em_doc_url">رابط وثيقة إثبات</label>
           <input type="url" id="doc_url_input" placeholder="https://example.com/doc.pdf" class="dp-input font-mono">
         </div>
       </div>
 
       <div class="dp-form-group">
-        <label class="dp-label">ملاحظات إضافية</label>
-        <textarea id="notes_input" rows="3" placeholder="أدخل أي ملاحظات توثيقية إضافية..." class="dp-textarea"></textarea>
+        <label class="dp-label" data-i18n="em_notes">ملاحظات إضافية</label>
+        <textarea id="notes_input" rows="3" data-i18n-placeholder="ph_notes" placeholder="أدخل أي ملاحظات توثيقية إضافية..." class="dp-textarea"></textarea>
       </div>
     </div>
 
     <!-- FORM ACTION BUTTONS -->
     <div class="flex flex-wrap items-center justify-end gap-4 my-8">
       <button type="button" onclick="resetFormFields()" class="dp-btn dp-btn-outline">
-        <i class="fas fa-undo"></i> إعادة ضبط
+        <i class="fas fa-undo"></i> <span data-i18n="em_reset">إعادة ضبط</span>
       </button>
 
       <button type="button" onclick="previewFullEntry()" class="dp-btn dp-btn-outline">
@@ -457,7 +456,7 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
       </button>
 
       <button type="submit" class="dp-btn dp-btn-red py-3 px-8 text-base">
-        <i class="fas fa-paper-plane ml-1"></i> حفظ وإرسال للمراجعة
+        <i class="fas fa-paper-plane ml-1"></i> <span data-i18n="em_submit">حفظ وإرسال للمراجعة</span>
       </button>
     </div>
 
@@ -466,11 +465,11 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 
 <div id="bottom-bar" class="w-full flex flex-col items-center gap-3 p-4 pointer-events-none fixed bottom-0 left-0 right-0 z-[1000] justify-end">
   <div class="interactive glass-panel p-2.5 px-3.5 rounded-2xl flex items-center gap-2.5 justify-center bg-black/90 text-xs border border-white/15 shadow-2xl pointer-events-auto">
-      <button onclick="window.location.href='edit-martyr.html'" class="w-9 h-9 flex items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-red-800 text-white shadow-md shadow-red-900/40 hover:scale-110 active:scale-95 transition-all duration-300 group" title="مساهمة وتصحيح بيانات">
+      <button onclick="window.location.href='edit-martyr.html'" class="w-9 h-9 flex items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-red-800 text-white shadow-md shadow-red-900/40 hover:scale-110 active:scale-95 transition-all duration-300 group" data-i18n-title="submit_contribution" title="مساهمة وتصحيح بيانات">
           <i class="fas fa-edit text-white text-sm"></i>
       </button>
 
-      <a href="https://paypal.me/LRSabdelhadi" target="_blank" class="w-9 h-9 flex items-center justify-center rounded-xl bg-gradient-to-br from-rose-600 to-red-700 text-white shadow-md shadow-rose-900/40 hover:scale-110 active:scale-95 transition-all duration-300 group" title="إدعمنا لنستمر">
+      <a href="https://paypal.me/LRSabdelhadi" target="_blank" class="w-9 h-9 flex items-center justify-center rounded-xl bg-gradient-to-br from-rose-600 to-red-700 text-white shadow-md shadow-rose-900/40 hover:scale-110 active:scale-95 transition-all duration-300 group" data-i18n-title="donate" title="إدعمنا لنستمر">
           <i class="fas fa-hand-holding-heart text-white text-sm"></i>
       </a>
 
@@ -484,7 +483,7 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 
       <span class="text-white/20 select-none px-0.5">|</span>
 
-      <button onclick="shareSite()" class="w-9 h-9 flex items-center justify-center rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 text-white border border-white/20 shadow-md shadow-slate-900/50 hover:scale-110 active:scale-95 transition-all duration-300" title="مشاركة المنصة">
+      <button onclick="shareSite()" class="w-9 h-9 flex items-center justify-center rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 text-white border border-white/20 shadow-md shadow-slate-900/50 hover:scale-110 active:scale-95 transition-all duration-300" data-i18n-title="share_platform" title="مشاركة المنصة">
           <i class="fas fa-share-nodes text-white text-sm"></i>
       </button>
   </div>
@@ -497,6 +496,11 @@ body.light-mode #header{background:rgba(255, 255, 255, 0.95) !important;border-b
 <script src="js/backend-api.js"></script>
 <script src="js/audit.js"></script>
 <script>
+// i18n helper for dynamic strings (falls back to Arabic)
+function t(key, fallback) {
+  return (window.i18n && typeof window.i18n.t === 'function') ? window.i18n.t(key, fallback) : fallback;
+}
+
 let loadedMartyrData = null;
 let currentOpType = 'new';
 
@@ -523,15 +527,15 @@ function handleCategoryChange(category) {
   $('.category-fields-group').hide();
 
   if (category === 'Journalists') {
-    $('#category-card-title').text('بيانات الصحفي والإعلامي');
+    $('#category-card-title').text(t('cat_journalists', 'بيانات الصحفي والإعلامي'));
     $('#journalist-fields').show();
     $('#category-specific-card').slideDown(200);
   } else if (category === 'Medical') {
-    $('#category-card-title').text('بيانات الكادر الطبي والمسعف');
+    $('#category-card-title').text(t('cat_medical', 'بيانات الكادر الطبي والمسعف'));
     $('#medical-fields').show();
     $('#category-specific-card').slideDown(200);
   } else if (category === 'Children') {
-    $('#category-card-title').text('بيانات الطفل وولي الأمر');
+    $('#category-card-title').text(t('cat_children', 'بيانات الطفل وولي الأمر'));
     $('#child-fields').show();
     $('#category-specific-card').slideDown(200);
   } else {
@@ -607,7 +611,7 @@ function populateFormWithMartyrData(data) {
   if (data.role) $('#press_role').val(data.role);
 
   const bioText = data.story || data.biography || '';
-  $('#current-biography-box').html(bioText ? bioText.replace(/\n/g, '<br>') : 'لا توجد سيرة حالية مسجلة.');
+  $('#current-biography-box').html(bioText ? bioText.replace(/\n/g, '<br>') : t('em_no_current_bio', 'لا توجد سيرة حالية مسجلة.'));
   updateLiveBiographyPreview();
 }
 
@@ -624,7 +628,7 @@ async function searchAndPopulateMartyr(query) {
     const results = victims.filter(m => (m.name && m.name.includes(query)) || (m.id && String(m.id).includes(query))).slice(0, 8);
 
     if (results.length === 0) {
-      list.html('<div class="p-3 text-xs text-gray-400">لم يتم العثور على شهيد يتطابق مع البحث</div>').removeClass('hidden');
+      list.html('<div class="p-3 text-xs text-gray-400">' + t('em_not_found', 'لم يتم العثور على شهيد يتطابق مع البحث') + '</div>').removeClass('hidden');
       return;
     }
 
@@ -652,10 +656,10 @@ function updateLiveBiographyPreview() {
   const proposed = $('#biography_text').val().trim();
   const currentBio = loadedMartyrData ? (loadedMartyrData.story || loadedMartyrData.biography || '') : '';
 
-  $('#proposed-biography-box').html(proposed ? proposed.replace(/\n/g, '<br>') : '-- لم يتم كتابة إضافة بعد --');
+  $('#proposed-biography-box').html(proposed ? proposed.replace(/\n/g, '<br>') : t('em_no_addition_yet', '-- لم يتم كتابة إضافة بعد --'));
 
   const combined = currentBio ? `${currentBio}\n\n[إضافة حديثة]: ${proposed}` : proposed;
-  $('#combined-biography-box').html(combined ? combined.replace(/\n/g, '<br>') : '-- المعاينة النهائية --');
+  $('#combined-biography-box').html(combined ? combined.replace(/\n/g, '<br>') : t('em_preview_final', '-- المعاينة النهائية --'));
 }
 
 function appendProposedToBiography() {
@@ -709,7 +713,7 @@ async function handleFormSubmission(event) {
 
   const submitBtn = $('#edit-martyr-form button[type="submit"]');
   const originalBtnContent = submitBtn.html();
-  submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin ml-1"></i> جاري الإرسال...');
+  submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin ml-1"></i> ' + t('em_sending', 'جاري الإرسال...'));
 
   if (window.BackendAPI) {
     try {
@@ -754,7 +758,7 @@ function previewFullEntry() {
 function toggleTheme() {
   $('body').toggleClass('light-mode');
 }
-function toggleLanguageDropdown(e) {}
+function toggleLanguageDropdown(e) { if (e) e.stopPropagation(); if (window.i18n && typeof window.i18n.renderLanguageModal === 'function') window.i18n.renderLanguageModal(); }
 </script>
 </body>
 </html>

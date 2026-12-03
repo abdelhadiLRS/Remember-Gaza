@@ -43,6 +43,10 @@ function promptAdminLoginModal() {
   modal.style.display = 'flex';
 }
 
+function escapeHTML(v) {
+  return window.Utils ? window.Utils.escapeHTML(v) : String(v);
+}
+
 async function handleAdminLoginSubmit() {
   const u = document.getElementById('admin-login-username').value.trim();
   const p = document.getElementById('admin-login-password').value.trim();
@@ -84,24 +88,24 @@ async function renderAdminOverlay() {
 
   container.innerHTML = `
     <div class="flex justify-between items-center mb-3 bg-black/40 p-2 rounded-xl border border-white/10 text-xs">
-      <span class="text-red-400 font-bold">الصلاحية الحالية: ${window.Utils ? window.Utils.escapeHTML(role) : role}</span>
+      <span class="text-red-400 font-bold">الصلاحية الحالية: ${escapeHTML(role)}</span>
       <button onclick="window.BackendAPI.logout(); document.getElementById('admin-review-overlay').style.display='none';" class="text-gray-400 hover:text-white underline text-[11px]">تسجيل الخروج </button>
     </div>
     <div class="space-y-3">
       ${list.map(item => `
         <div class="bg-black/60 border border-white/10 p-3 rounded-xl space-y-2 text-xs">
           <div class="flex justify-between items-center">
-            <strong class="text-white">${window.Utils ? window.Utils.escapeHTML(item.martyrName || 'اسم غير محدد') : (item.martyrName || 'اسم غير محدد')}</strong>
+            <strong class="text-white">${escapeHTML(item.martyrName || 'اسم غير محدد')}</strong>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
               item.status === 'APPROVED' ? 'bg-green-950 text-green-400 border border-green-600/30' :
               item.status === 'REJECTED' ? 'bg-red-950 text-red-400 border border-red-600/30' :
               'bg-amber-950 text-amber-400 border border-amber-600/30'
-            }">${window.Utils ? window.Utils.escapeHTML(item.status || 'PENDING') : (item.status || 'PENDING')}</span>
+            }">${escapeHTML(item.status || 'PENDING')}</span>
           </div>
-          <p class="text-gray-300 text-[11px]"><strong>المدينة:</strong> ${window.Utils ? window.Utils.escapeHTML(item.city || '-') : (item.city || '-')}</p>
-          <p class="text-gray-300 text-[11px]"><strong>المقدم:</strong> ${window.Utils ? window.Utils.escapeHTML(item.submitterName || '-') : (item.submitterName || '-')}</p>
-          <p class="text-gray-400 text-[11px] bg-black/40 p-2 rounded-lg border border-white/5">${window.Utils ? window.Utils.escapeHTML(item.notes || '') : (item.notes || '')}</p>
-          ${item.photoUrl ? `<p class="text-[10px] text-blue-400 underline truncate"><a href="${window.Utils ? window.Utils.sanitizeUrl(item.photoUrl) : item.photoUrl}" target="_blank">رابط المرفق / الصورة</a></p>` : ''}
+          <p class="text-gray-300 text-[11px]"><strong>المدينة:</strong> ${escapeHTML(item.city || '-')}</p>
+          <p class="text-gray-300 text-[11px]"><strong>المقدم:</strong> ${escapeHTML(item.submitterName || '-')}</p>
+          <p class="text-gray-400 text-[11px] bg-black/40 p-2 rounded-lg border border-white/5">${escapeHTML(item.notes || '')}</p>
+          ${item.photoUrl ? `<p class="text-[10px] text-blue-400 underline truncate"><a href="${sanitizeUrl(item.photoUrl)}" target="_blank">رابط المرفق / الصورة</a></p>` : ''}
           <div class="flex gap-2 pt-2 border-t border-white/5">
             <button onclick="handleSubmissionStatusChange('${item.id}', 'APPROVED')" class="flex-1 bg-green-600/20 border border-green-500/40 text-green-400 py-1 rounded-lg text-[10px] hover:bg-green-600 hover:text-white font-bold transition-all">اعتماد </button>
             <button onclick="handleSubmissionStatusChange('${item.id}', 'REJECTED')" class="flex-1 bg-red-600/20 border border-red-500/40 text-red-400 py-1 rounded-lg text-[10px] hover:bg-red-600 hover:text-white font-bold transition-all">رفض </button>
